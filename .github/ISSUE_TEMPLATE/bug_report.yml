@@ -1,0 +1,37 @@
+name: Bug report
+description: Something is broken in Jack
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not paste secrets, `.env` contents, or login profile JSON.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect, and what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Deploy with ...\n2. Open Claude connector ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or release
+      placeholder: git SHA or tag
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: How are you running Jack?
+      options:
+        - Docker Compose (deploy/docker-compose.yml)
+        - Custom / other
+    validations:
+      required: true

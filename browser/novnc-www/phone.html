@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"
+    />
+    <title>Jack — phone</title>
+    <script src="session-api-token.js"></script>
+    <script src="session-query.js"></script>
+    <script>
+      location.replace(
+        cloudBrowserVncUrl({
+          autoconnect: "1",
+          resize: "scale",
+          show_dot: "true",
+          reconnect: "true",
+          path: "websockify",
+        })
+      );
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href="./">Same as home</a> ·
+      <a href="watch.html">View only</a>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Deploy / SSH (never commit keys or generated connector URLs)
+scripts/.vps_key
+scripts/.vps_askpass
+deploy/.mcp-url
+**/.mcp-url
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Browser profiles, vault, and persisted login state
+data/
+data/**
+**/chrome-profile/
+**/login-profiles/
+**/storage-state/
+**/*storageState*.json
+**/profiles/
+**/vault/
+**/vault.json
+**/*.cookies.json
+
+# Runtime artifacts
+**/screenshots/
+**/recordings/
+**/logs/
+*.log
+npm-debug.log*

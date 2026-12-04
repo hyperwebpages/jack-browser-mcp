@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AI WORKLABS — managed hosting
+    url: https://aiworklabs.co.uk
+    about: Ask about hosted Jack deployments and custom automations
+  - name: Security
+    url: mailto:security@aiworklabs.co.uk
+    about: Report security issues privately (see SECURITY.md; do not open a public issue)

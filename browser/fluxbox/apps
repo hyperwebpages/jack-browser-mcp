@@ -1,0 +1,10 @@
+# Chromium fills the X display at (0,0) without title-bar offset (phone-sized Xvfb).
+[app] (name=*) (class=Chromium)
+  [Decorate]  {no}
+  [Layer]     {8}
+[end]
+
+[app] (name=*) (class=chromium)
+  [Decorate]  {no}
+  [Layer]     {8}
+[end]
