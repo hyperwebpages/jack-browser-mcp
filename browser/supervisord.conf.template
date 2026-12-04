@@ -1,0 +1,60 @@
+[supervisord]
+nodaemon=true
+user=root # pragma: allowlist secret
+logfile=/var/log/supervisor/supervisord.log
+pidfile=/var/run/supervisord.pid
+killasgroup=true
+stopasgroup=true
+
+[program:xvfb]
+command=/usr/bin/Xvfb :1 -screen 0 ${XVFB_WIDTH}x${XVFB_HEIGHT}x${XVFB_DEPTH} -ac +extension GLX +render -noreset
+autorestart=true
+startretries=0
+priority=10
+
+[program:fluxbox]
+command=/usr/local/bin/wait-for-x-display.sh /usr/bin/fluxbox
+environment=DISPLAY=":1"
+autorestart=true
+startretries=10
+startsecs=1
+priority=20
+
+[program:chromium]
+command=/usr/bin/chromium --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --test-type --window-size=${CHROME_WINDOW_WIDTH},${CHROME_WINDOW_HEIGHT} --window-position=0,0 --force-device-scale-factor=${CHROME_DEVICE_SCALE_FACTOR} --user-data-dir=%(ENV_CHROME_USER_DATA_DIR)s --remote-debugging-address=0.0.0.0 --remote-debugging-port=9222 --display=:1 about:blank
+environment=DISPLAY=":1"
+autorestart=true
+startretries=0
+priority=30
+startsecs=5
+stopsignal=TERM
+stopwaitsecs=20
+stopasgroup=true
+killasgroup=true
+
+[program:cdp-proxy]
+command=/usr/bin/socat TCP-LISTEN:9223,bind=0.0.0.0,reuseaddr,fork TCP:127.0.0.1:9222
+autorestart=true
+startretries=0
+priority=35
+startsecs=1
+
+[program:x11vnc]
+command=/usr/local/bin/wait-for-x-display.sh /usr/bin/x11vnc -display :1 -forever -shared -rfbauth /etc/vnc.passwd -rfbport 5900 -noxdamage -noipv6
+autorestart=true
+startretries=10
+startsecs=2
+priority=40
+
+[program:session-viewer-api]
+command=/usr/bin/python3 /usr/local/bin/session_viewer_api.py
+environment=SESSION_VIEWER_UPSTREAM="http://playwright-mcp:8932",SESSION_VIEWER_PORT="8765",SESSION_API_TOKEN="%(ENV_SESSION_API_TOKEN)s"
+autorestart=true
+startretries=0
+priority=45
+
+[program:novnc]
+command=/usr/bin/websockify --web ${NOVNC_WEB_DIR} 6080 localhost:5900 # pragma: allowlist secret
+autorestart=true
+startretries=0
+priority=50
